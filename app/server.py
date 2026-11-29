@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastmcp import FastMCP
+from sesamcp.server import build_http_app
 from mcp.types import ToolAnnotations
 from pydantic import Field
 from starlette.requests import Request
@@ -592,7 +593,6 @@ def get_law_changes(
 # ---- HTTP -------------------------------------------------------------------------------------
 
 
-@mcp.custom_route("/health", methods=["GET"])
 async def health(request: Request) -> JSONResponse:
     try:
         s = INDEX.get()
@@ -607,11 +607,10 @@ async def health(request: Request) -> JSONResponse:
 
 
 def create_app():
+    """The app production serves: open to everyone (no sign-in), with the docs site next to /mcp."""
     allowed_hosts = [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h] or None
-    app = mcp.http_app(path="/mcp", allowed_hosts=allowed_hosts)
-    if SITE_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=SITE_DIR, html=True), name="site")
-    return app
+    mounts = {"/": StaticFiles(directory=SITE_DIR, html=True)} if SITE_DIR.is_dir() else {}
+    return build_http_app(mcp, "open", allowed_hosts=allowed_hosts, health=health, mounts=mounts)
 
 
 def main() -> None:

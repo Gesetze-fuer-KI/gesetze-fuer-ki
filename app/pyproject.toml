@@ -5,11 +5,15 @@ description = "MCP server that lets AI agents search German federal and state la
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"
 dependencies = [
-    "fastmcp>=3.0.0",
     "httpx>=0.28.1",
     "pyyaml>=6.0",
+    "sesamcp>=0.2.0",
     "uvicorn>=0.30",
 ]
+
+[tool.uv.sources]
+# Until sesamcp 0.2.0 is on PyPI.
+sesamcp = { url = "https://github.com/Marceltov/sesamcp/archive/5b0a119b7c52ea9b009761b1749dc2eacbe3da97.tar.gz", subdirectory = "python" }
 
 [tool.uv]
 # Plain modules next to each other; install only the dependencies (no build backend needed).
