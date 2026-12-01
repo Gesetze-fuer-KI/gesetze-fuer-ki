@@ -48,5 +48,11 @@ docker build -t gesetze-fuer-ki:dev .
   users read them in Claude). Code, comments, docstrings, Python names and parameter names stay English.
 - No request content is logged; the privacy page (`docs/datenschutz.md`) promises it. The docs site makes no
   third-party requests either (privacy plugin, no `repo_url`).
+- GitHub starts the scheduled syncs hours late (landesrecht-bb, 23 to 30 November 2026: 8.5 to 11 h after its cron, then
+  up to 10 h until done), so a check's grace on healthchecks.io must cover that delay and the run.
+- The owner doesn't write to authorities, ministries or portal operators (owner, 2026-10-20): never offer, propose or
+  draft such a mail. When a state blocks access, its `landesrecht-<code>` README gets the complaint template
+  („Beschwerde schreiben“) for readers who want to write, and that is all.
+- Bank details are given only on request by mail (`docs/unterstuetzen.md`); the IBAN is never published.
 - Releases: tag `vX.Y.Z` → `publish.yml` pushes `ghcr.io/gesetze-fuer-ki/gesetze-fuer-ki`. Deployment lives in
   `../notefeed-stacks` (compose + Caddy, pins the version) and `../notefeed-ansible`, not here.
